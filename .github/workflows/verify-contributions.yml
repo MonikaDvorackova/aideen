@@ -18,6 +18,9 @@ jobs:
             ref: monika/rename-dataset-builder
           - repo: MonikaDvorackova/codeskeleton
             ref: monika/ruby-support
+            toolchain: '1.90.0'
+          - repo: MonikaDvorackova/ratatui-input-manager
+            ref: monika/contextual-keybinds
           - repo: MonikaDvorackova/renkrs
             ref: monika/cielab-conversions
     runs-on: ubuntu-latest
@@ -27,5 +30,7 @@ jobs:
           repository: ${{ matrix.repo }}
           ref: ${{ matrix.ref }}
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --all-targets
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain || 'stable' }}
+      - run: cargo test --workspace --all-targets
