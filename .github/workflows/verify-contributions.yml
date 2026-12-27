@@ -1,0 +1,31 @@
+name: Verify contribution branches
+on:
+  push:
+    branches: [monika/verification]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: MonikaDvorackova/markdown-scribe
+            ref: monika/unknown-code-fence-test
+          - repo: MonikaDvorackova/agentix
+            ref: monika/auth-error-messages
+          - repo: MonikaDvorackova/aura-prompt-opt
+            ref: monika/rename-dataset-builder
+          - repo: MonikaDvorackova/codeskeleton
+            ref: monika/ruby-support
+          - repo: MonikaDvorackova/renkrs
+            ref: monika/cielab-conversions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all-targets
